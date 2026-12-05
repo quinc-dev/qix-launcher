@@ -28,6 +28,7 @@ import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
+import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.view.animation.DecelerateInterpolator;
 import android.view.inputmethod.InputMethodManager;
@@ -127,6 +128,21 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_home);
 
         touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
+        View rootContent = findViewById(R.id.rootContent);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            float d = getResources().getDisplayMetrics().density;
+            int padH = (int) (20 * d);
+            int padR = (int) (12 * d);
+            int baseTop = (int) (12 * d);
+            int baseBottom = (int) (12 * d);
+            rootContent.setOnApplyWindowInsetsListener((v, insets) -> {
+                android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
+                android.graphics.Insets ime = insets.getInsets(WindowInsets.Type.ime());
+                int bottom = Math.max(bars.bottom, ime.bottom) + baseBottom;
+                v.setPadding(padH, bars.top + baseTop, padR, bottom);
+                return insets;
+            });
+        }
         miniOrbit = findViewById(R.id.miniOrbit);
         clockTextArea = findViewById(R.id.clockTextArea);
         viewModeBtn = findViewById(R.id.viewModeBtn);
@@ -234,11 +250,25 @@ public class MainActivity extends Activity {
         IntentFilter pkgFilter = new IntentFilter();
         pkgFilter.addAction(Intent.ACTION_PACKAGE_ADDED);
         pkgFilter.addAction(Intent.ACTION_PACKAGE_REMOVED);
+        pkgFilter.addAction(Intent.ACTION_PACKAGE_CHANGED);
         pkgFilter.addDataScheme("package");
         registerReceiver(packageReceiver, pkgFilter);
 
         loadGroupsPrefs();
         loadInstalledApps();
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (searchInput != null && !searchInput.getText().toString().isEmpty()) {
+            searchInput.setText("");
+            hideKeyboard();
+        }
+        if (!"Pinned".equals(activeGroup) && groups.containsKey("Pinned")) {
+            selectGroup("Pinned");
+        }
     }
 
     @Override
