@@ -1,5 +1,9 @@
 # Qix Android Suite (`Qix Launcher v4.0` & `Qix Desk Clock v2.0`)
 
+<p align="center">
+  <img src="assets/qix-suite-showcase.svg" alt="Qix Launcher v4.0 and Qix Desk Clock v2.0 Square-Matrix UI" width="100%" />
+</p>
+
 Ultra-lightweight, zero-dependency Android apps crafted in pure Java and Android SDK 35 using the **Square-Matrix Mandala & Registration Dot-Grid (`WVA-11`)** design language: pure `#000000` OLED void, `40dp` registration dot-grid, `0–2dp` zero-card hairlines, SVG `<vector>` controls, and symmetric 4-quadrant pixel mandalas.
 
 ## 1. Qix Launcher (`v4.0` · ~46 KB)
