@@ -128,12 +128,11 @@ public class MandalaClockView extends View {
                 float wave = (float) (0.5 + 0.5 * Math.sin(dist * 0.95f - phase + Math.cos(angle * 4f) * 0.9f));
 
                 boolean ring = dist >= 1.5f && dist <= 7.8f;
-                boolean on = ring && wave > 0.45f;
+                if (!ring) continue;
+                boolean on = wave > 0.45f;
+                if (!on) continue;
 
-                Paint p = dimPaint;
-                if (on) {
-                    p = (dist < 2.6f && (sec % 2 == 0)) ? accentPaint : pixelPaint;
-                }
+                Paint p = (dist < 2.6f && (sec % 2 == 0)) ? accentPaint : pixelPaint;
 
                 drawCell(canvas, ox, oy, cell, pxSize, x, y, p);
                 drawCell(canvas, ox, oy, cell, pxSize, grid - 1 - x, y, p);

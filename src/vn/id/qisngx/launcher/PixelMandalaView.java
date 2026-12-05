@@ -112,14 +112,13 @@ public class PixelMandalaView extends View {
                 float dist = (float) Math.sqrt(dx * dx + dy * dy);
                 float wave = (float) (0.5 + 0.5 * Math.sin(dist * 1.15f - phase + (x * y) * 0.12f));
 
-                // Symmetric mandala mask
+                // Symmetric mandala mask: draw only active ring pixels (pure #000000 outside)
                 boolean inRing = dist >= 1.2f && dist <= 5.8f;
-                boolean on = inRing && wave > (1f - threshold);
+                if (!inRing) continue;
+                boolean on = wave > (1f - threshold);
+                if (!on) continue;
 
-                Paint p = dimPixelPaint;
-                if (on) {
-                    p = (dist < 2.2f) ? accentPaint : pixelPaint;
-                }
+                Paint p = (dist < 2.2f) ? accentPaint : pixelPaint;
 
                 // Mirror to all 4 quadrants
                 drawCell(canvas, ox, oy, cell, pxSize, x, y, p);
