@@ -201,6 +201,10 @@ public class MainActivity extends Activity {
         });
 
         waveIndex.setOnLetterListener((letter, isTouching) -> {
+            if (!searchInput.getText().toString().isEmpty()) {
+                searchInput.setText("");
+                hideKeyboard();
+            }
             if (!GROUP_ALL.equals(activeGroup)) {
                 activeGroup = GROUP_ALL;
                 renderGroupBar();
@@ -284,6 +288,11 @@ public class MainActivity extends Activity {
             if (rm != null && rm.isRoleAvailable(RoleManager.ROLE_HOME)) {
                 isDefault = rm.isRoleHeld(RoleManager.ROLE_HOME);
             }
+        } else {
+            Intent homeIntent = new Intent(Intent.ACTION_MAIN);
+            homeIntent.addCategory(Intent.CATEGORY_HOME);
+            ResolveInfo ri = getPackageManager().resolveActivity(homeIntent, PackageManager.MATCH_DEFAULT_ONLY);
+            isDefault = ri != null && ri.activityInfo != null && getPackageName().equals(ri.activityInfo.packageName);
         }
         defaultPromptBanner.setVisibility(isDefault ? View.GONE : View.VISIBLE);
     }
@@ -440,7 +449,10 @@ public class MainActivity extends Activity {
             if (!groups.isEmpty() && !groups.containsKey(activeGroup)) {
                 activeGroup = groups.keySet().iterator().next();
             }
-        } catch (JSONException ignored) {}
+        } catch (JSONException e) {
+            groups.clear();
+            Toast.makeText(this, "Could not read saved groups", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void saveGroupsPrefs() {
@@ -451,11 +463,13 @@ public class MainActivity extends Activity {
                 for (String pkg : e.getValue()) arr.put(pkg);
                 obj.put(e.getKey(), arr);
             }
-        } catch (JSONException ignored) {}
-        getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
-                .edit()
-                .putString(KEY_GROUPS_JSON, obj.toString())
-                .apply();
+            getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+                    .edit()
+                    .putString(KEY_GROUPS_JSON, obj.toString())
+                    .apply();
+        } catch (JSONException e) {
+            Toast.makeText(this, "Could not save groups", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void ensureDefaultGroups() {
@@ -804,8 +818,15 @@ public class MainActivity extends Activity {
 
     private void launchApp(String packageName) {
         Intent launch = getPackageManager().getLaunchIntentForPackage(packageName);
-        if (launch != null) {
+        if (launch == null) {
+            Toast.makeText(this, "App is no longer available", Toast.LENGTH_SHORT).show();
+            loadInstalledApps();
+            return;
+        }
+        try {
             startActivity(launch);
+        } catch (Exception e) {
+            Toast.makeText(this, "Cannot open app", Toast.LENGTH_SHORT).show();
         }
     }
 
