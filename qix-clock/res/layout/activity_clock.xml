@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/clockRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0B0E">
+
+    <vn.id.qisngx.clock.FlipClockView
+        android:id="@+id/flipClockView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <vn.id.qisngx.clock.DotMatrixClockView
+        android:id="@+id/dotClockView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- Subtle Top Bar (Auto-dims with tap) -->
+    <LinearLayout
+        android:id="@+id/topHud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="24dp"
+        android:paddingTop="22dp"
+        android:paddingRight="24dp">
+
+        <TextView
+            android:id="@+id/dateText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="monospace"
+            android:fontFeatureSettings="tnum"
+            android:text="SAT 05 DEC"
+            android:textColor="#8E8E98"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/modeToggleBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_pill"
+            android:contentDescription="Switch clock display mode"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:text="MODE: FLIP"
+            android:textColor="#F4F4F5"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/batteryPill"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_pill"
+            android:fontFamily="monospace"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:text="--%"
+            android:textColor="#FCA5A5"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/hintText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="18dp"
+        android:fontFamily="monospace"
+        android:text="TAP SCREEN TO DIM  ·  SWIPE TO SWITCH"
+        android:textColor="#63636E"
+        android:textSize="10sp" />
+</FrameLayout>

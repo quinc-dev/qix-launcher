@@ -23,6 +23,7 @@ import android.provider.AlarmClock;
 import android.provider.Settings;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.GestureDetector;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
@@ -91,6 +92,7 @@ public class MainActivity extends Activity {
     private final Map<String, List<String>> groups = new LinkedHashMap<>();
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final DecelerateInterpolator easeOut = new DecelerateInterpolator(2.2f);
+    private GestureDetector groupSwipeDetector;
 
     private String activeGroup = "Pinned";
     private boolean isCompactGrid = false;
@@ -129,6 +131,19 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_home);
 
         touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
+        groupSwipeDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
+            @Override
+            public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
+                if (e1 == null || e2 == null) return false;
+                float dx = e2.getX() - e1.getX();
+                float dy = e2.getY() - e1.getY();
+                if (Math.abs(dx) > 90 && Math.abs(dx) > Math.abs(dy) * 1.4f && Math.abs(velocityX) > 250) {
+                    stepGroup(dx < 0 ? 1 : -1);
+                    return true;
+                }
+                return false;
+            }
+        });
         View rootContent = findViewById(R.id.rootContent);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             float d = getResources().getDisplayMetrics().density;
@@ -221,6 +236,10 @@ public class MainActivity extends Activity {
 
         wireCollectionView(appList);
         wireCollectionView(appGrid);
+        emptyState.setOnTouchListener((v, e) -> {
+            groupSwipeDetector.onTouchEvent(e);
+            return true;
+        });
 
         clearSearchBtn.setOnClickListener(v -> {
             searchInput.setText("");
@@ -340,6 +359,7 @@ public class MainActivity extends Activity {
         });
 
         view.setOnTouchListener((v, event) -> {
+            groupSwipeDetector.onTouchEvent(event);
             if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
                 pressStartY = event.getY();
                 int pos = view.pointToPosition((int) event.getX(), (int) event.getY());
@@ -576,16 +596,33 @@ public class MainActivity extends Activity {
         groupBar.addView(tv);
     }
 
+    private void stepGroup(int delta) {
+        List<String> order = new ArrayList<>(groups.keySet());
+        order.add(GROUP_ALL);
+        if (order.isEmpty()) return;
+        int cur = order.indexOf(activeGroup);
+        if (cur < 0) cur = 0;
+        int next = (cur + delta + order.size()) % order.size();
+        String target = order.get(next);
+        groupBar.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+        selectGroupWithDir(target, delta);
+    }
+
     private void selectGroup(String name) {
+        selectGroupWithDir(name, 0);
+    }
+
+    private void selectGroupWithDir(String name, int dir) {
         activeGroup = name;
         searchInput.setText("");
         hideKeyboard();
         renderGroupBar();
         View activeView = isCompactGrid ? appGrid : appList;
         activeView.setAlpha(0f);
-        activeView.setTranslationY(12f);
+        activeView.setTranslationX(dir == 0 ? 0f : dir * 48f);
+        activeView.setTranslationY(dir == 0 ? 12f : 0f);
         refreshVisibleList();
-        activeView.animate().alpha(1f).translationY(0f).setDuration(180).setInterpolator(easeOut).start();
+        activeView.animate().alpha(1f).translationX(0f).translationY(0f).setDuration(170).setInterpolator(easeOut).start();
     }
 
     private void updateList(List<AppItem> list) {
