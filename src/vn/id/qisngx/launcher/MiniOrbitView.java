@@ -19,6 +19,7 @@ public class MiniOrbitView extends View {
     private final RectF innerRect = new RectF();
 
     private int batteryPct = 100;
+    private boolean isCharging = false;
     private float phase = 0f;
     private ValueAnimator animator;
 
@@ -55,6 +56,26 @@ public class MiniOrbitView extends View {
     public void setBatteryPct(int pct) {
         this.batteryPct = Math.max(0, Math.min(100, pct));
         invalidate();
+    }
+
+    public void setCharging(boolean charging) {
+        if (this.isCharging != charging) {
+            this.isCharging = charging;
+            arcPaint.setColor(charging ? 0xFF10B981 : 0xFFEF4444);
+            dotPaint.setColor(charging ? 0xFF34D399 : 0xFFF87171);
+            invalidate();
+        }
+    }
+
+    @Override
+    protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        if (animator == null) return;
+        if (visibility == VISIBLE) {
+            if (animator.isPaused()) animator.resume();
+        } else {
+            if (animator.isRunning() && !animator.isPaused()) animator.pause();
+        }
     }
 
     @Override

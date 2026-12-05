@@ -19,6 +19,7 @@ import android.net.Uri;
 import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.AlarmClock;
 import android.provider.Settings;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -26,12 +27,14 @@ import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.WindowManager;
 import android.view.animation.DecelerateInterpolator;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AbsListView;
 import android.widget.EditText;
 import android.widget.GridView;
+import android.widget.HorizontalScrollView;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -65,9 +68,11 @@ public class MainActivity extends Activity {
     private static final int REQ_HOME_ROLE = 101;
 
     private MiniOrbitView miniOrbit;
+    private View clockTextArea;
     private TextView viewModeBtn;
     private TextView batteryText;
     private TextView defaultPromptBanner;
+    private HorizontalScrollView groupScroll;
     private LinearLayout groupBar;
     private EditText searchInput;
     private ImageButton clearSearchBtn;
@@ -88,16 +93,23 @@ public class MainActivity extends Activity {
 
     private String activeGroup = "Pinned";
     private boolean isCompactGrid = false;
+    private int touchSlop;
+    private float pressStartY;
 
     private final BroadcastReceiver batteryReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
             int level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
             int scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
+            int status = intent.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
+            boolean charging = status == BatteryManager.BATTERY_STATUS_CHARGING
+                    || status == BatteryManager.BATTERY_STATUS_FULL;
             if (level >= 0 && scale > 0) {
                 int pct = (level * 100) / scale;
-                batteryText.setText(pct + "%");
+                batteryText.setText(charging ? pct + "% · CHG" : pct + "%");
+                batteryText.setTextColor(charging ? 0xFF6EE7B7 : 0xFFFCA5A5);
                 miniOrbit.setBatteryPct(pct);
+                miniOrbit.setCharging(charging);
             }
         }
     };
@@ -114,10 +126,13 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
 
+        touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
         miniOrbit = findViewById(R.id.miniOrbit);
+        clockTextArea = findViewById(R.id.clockTextArea);
         viewModeBtn = findViewById(R.id.viewModeBtn);
         batteryText = findViewById(R.id.batteryText);
         defaultPromptBanner = findViewById(R.id.defaultPromptBanner);
+        groupScroll = findViewById(R.id.groupScroll);
         groupBar = findViewById(R.id.groupBar);
         searchInput = findViewById(R.id.searchInput);
         clearSearchBtn = findViewById(R.id.clearSearchBtn);
@@ -136,6 +151,12 @@ public class MainActivity extends Activity {
         appList.setAdapter(appAdapter);
         appGrid.setAdapter(appAdapter);
         syncViewModeUI();
+
+        clockTextArea.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(AlarmClock.ACTION_SHOW_ALARMS));
+            } catch (Exception ignored) {}
+        });
 
         viewModeBtn.setOnClickListener(v -> {
             v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
@@ -280,6 +301,7 @@ public class MainActivity extends Activity {
 
         view.setOnTouchListener((v, event) -> {
             if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                pressStartY = event.getY();
                 int pos = view.pointToPosition((int) event.getX(), (int) event.getY());
                 if (pos >= 0) {
                     View child = view.getChildAt(pos - view.getFirstVisiblePosition());
@@ -287,7 +309,9 @@ public class MainActivity extends Activity {
                         child.animate().scaleX(0.96f).scaleY(0.96f).setDuration(70).start();
                     }
                 }
-            } else if (event.getActionMasked() == MotionEvent.ACTION_UP || event.getActionMasked() == MotionEvent.ACTION_CANCEL) {
+            } else if ((event.getActionMasked() == MotionEvent.ACTION_MOVE && Math.abs(event.getY() - pressStartY) > touchSlop)
+                    || event.getActionMasked() == MotionEvent.ACTION_UP
+                    || event.getActionMasked() == MotionEvent.ACTION_CANCEL) {
                 for (int i = 0; i < view.getChildCount(); i++) {
                     View child = view.getChildAt(i);
                     if (child != null && child.getScaleX() < 1f) {
@@ -457,6 +481,16 @@ public class MainActivity extends Activity {
         }
         addGroupPill(GROUP_ALL, GROUP_ALL.equals(activeGroup), d, false);
         addAddGroupPill(d);
+        groupScroll.post(() -> {
+            for (int i = 0; i < groupBar.getChildCount(); i++) {
+                View pill = groupBar.getChildAt(i);
+                if (pill instanceof TextView && activeGroup.equals(((TextView) pill).getText().toString())) {
+                    int targetX = Math.max(0, pill.getLeft() - (groupScroll.getWidth() - pill.getWidth()) / 2);
+                    groupScroll.smoothScrollTo(targetX, 0);
+                    break;
+                }
+            }
+        });
     }
 
     private void addGroupPill(String name, boolean selected, float d, boolean editable) {

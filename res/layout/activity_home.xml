@@ -33,6 +33,7 @@
                 android:layout_height="50dp" />
 
             <LinearLayout
+                android:id="@+id/clockTextArea"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="14dp"
@@ -105,6 +106,7 @@
 
         <!-- Group Pills Bar -->
         <HorizontalScrollView
+            android:id="@+id/groupScroll"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
