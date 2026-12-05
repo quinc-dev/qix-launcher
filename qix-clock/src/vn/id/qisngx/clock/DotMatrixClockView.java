@@ -56,7 +56,7 @@ public class DotMatrixClockView extends View {
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (getVisibility() == VISIBLE) {
+        if (getVisibility() == VISIBLE && getWindowVisibility() == VISIBLE) {
             post(tickRunnable);
         }
     }
@@ -65,7 +65,16 @@ public class DotMatrixClockView extends View {
     protected void onVisibilityChanged(View changedView, int visibility) {
         super.onVisibilityChanged(changedView, visibility);
         removeCallbacks(tickRunnable);
-        if (visibility == VISIBLE && isAttachedToWindow()) {
+        if (visibility == VISIBLE && getWindowVisibility() == VISIBLE && isAttachedToWindow()) {
+            post(tickRunnable);
+        }
+    }
+
+    @Override
+    protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        removeCallbacks(tickRunnable);
+        if (visibility == VISIBLE && getVisibility() == VISIBLE && isAttachedToWindow()) {
             post(tickRunnable);
         }
     }

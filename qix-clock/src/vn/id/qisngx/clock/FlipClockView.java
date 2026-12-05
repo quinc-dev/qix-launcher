@@ -88,7 +88,7 @@ public class FlipClockView extends View {
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (getVisibility() == VISIBLE) {
+        if (getVisibility() == VISIBLE && getWindowVisibility() == VISIBLE) {
             updateTime(false);
             post(tickRunnable);
         }
@@ -98,7 +98,17 @@ public class FlipClockView extends View {
     protected void onVisibilityChanged(View changedView, int visibility) {
         super.onVisibilityChanged(changedView, visibility);
         removeCallbacks(tickRunnable);
-        if (visibility == VISIBLE && isAttachedToWindow()) {
+        if (visibility == VISIBLE && getWindowVisibility() == VISIBLE && isAttachedToWindow()) {
+            updateTime(false);
+            post(tickRunnable);
+        }
+    }
+
+    @Override
+    protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        removeCallbacks(tickRunnable);
+        if (visibility == VISIBLE && getVisibility() == VISIBLE && isAttachedToWindow()) {
             updateTime(false);
             post(tickRunnable);
         }

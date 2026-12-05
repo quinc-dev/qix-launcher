@@ -58,22 +58,37 @@ public class MandalaClockView extends View {
             animator.setRepeatCount(ValueAnimator.INFINITE);
             animator.setInterpolator(new LinearInterpolator());
             animator.addUpdateListener(a -> {
-                if (getVisibility() == VISIBLE) invalidate();
                 phase = (float) a.getAnimatedValue();
+                if (getVisibility() == VISIBLE && getWindowVisibility() == VISIBLE) {
+                    invalidate();
+                }
             });
             animator.start();
+            if (getVisibility() != VISIBLE || getWindowVisibility() != VISIBLE) {
+                animator.pause();
+            }
+        }
+    }
+
+    private void syncAnimatorState() {
+        if (animator == null) return;
+        if (getVisibility() == VISIBLE && getWindowVisibility() == VISIBLE && isAttachedToWindow()) {
+            if (animator.isPaused()) animator.resume();
+        } else {
+            if (animator.isRunning() && !animator.isPaused()) animator.pause();
         }
     }
 
     @Override
     protected void onVisibilityChanged(View changedView, int visibility) {
         super.onVisibilityChanged(changedView, visibility);
-        if (animator == null) return;
-        if (visibility == VISIBLE) {
-            if (animator.isPaused()) animator.resume();
-        } else {
-            if (animator.isRunning() && !animator.isPaused()) animator.pause();
-        }
+        syncAnimatorState();
+    }
+
+    @Override
+    protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        syncAnimatorState();
     }
 
     @Override
