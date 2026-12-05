@@ -69,9 +69,9 @@ public class MainActivity extends Activity {
     private static final String GROUP_ALL = "All";
     private static final int REQ_HOME_ROLE = 101;
 
-    private MiniOrbitView miniOrbit;
+    private PixelMandalaView miniOrbit;
     private View clockTextArea;
-    private TextView viewModeBtn;
+    private ImageButton viewModeBtn;
     private TextView batteryText;
     private TextView defaultPromptBanner;
     private HorizontalScrollView groupScroll;
@@ -209,7 +209,9 @@ public class MainActivity extends Activity {
             v.animate().scaleX(0.9f).scaleY(0.9f).setDuration(70).withEndAction(() ->
                     v.animate().scaleX(1f).scaleY(1f).setDuration(160).setInterpolator(easeOut).start()
             ).start();
-            if (appMap.containsKey("app.screenclock")) {
+            if (appMap.containsKey("vn.id.qisngx.clock")) {
+                launchApp("vn.id.qisngx.clock");
+            } else if (appMap.containsKey("app.screenclock")) {
                 launchApp("app.screenclock");
             } else if (appMap.containsKey("com.flipqlo.screensaver")) {
                 launchApp("com.flipqlo.screensaver");
@@ -340,8 +342,7 @@ public class MainActivity extends Activity {
     }
 
     private void syncViewModeUI() {
-        viewModeBtn.setText(isCompactGrid ? "LIST" : "GRID");
-        viewModeBtn.setTextColor(isCompactGrid ? 0xFFFCA5A5 : 0xFFA1A1AA);
+        viewModeBtn.setImageResource(isCompactGrid ? R.drawable.ic_list_rows : R.drawable.ic_grid_square);
         viewModeBtn.setBackgroundResource(isCompactGrid ? R.drawable.bg_pill_active : R.drawable.bg_pill_surface);
     }
 

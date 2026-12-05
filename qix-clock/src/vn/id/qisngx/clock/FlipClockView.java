@@ -60,13 +60,13 @@ public class FlipClockView extends View {
         float d = context.getResources().getDisplayMetrics().density;
 
         cardPaint.setStyle(Paint.Style.FILL);
-        cardPaint.setColor(0xFF141418);
+        cardPaint.setColor(0xFF0A0A0D);
 
         borderPaint.setStyle(Paint.Style.STROKE);
-        borderPaint.setStrokeWidth(1.2f * d);
-        borderPaint.setColor(0xFF232329);
+        borderPaint.setStrokeWidth(1f * d);
+        borderPaint.setColor(0xFF27272A);
 
-        hingePaint.setColor(0xFF0B0B0E);
+        hingePaint.setColor(0xFF000000);
         hingePaint.setStrokeWidth(2.5f * d);
 
         textPaint.setColor(0xFFF4F4F5);
@@ -186,7 +186,7 @@ public class FlipClockView extends View {
         float totalW = cardW * 2f + gap;
         float startX = (w - totalW) * 0.5f + shiftX;
         float startY = (h - cardH) * 0.46f + shiftY;
-        float radius = 22f * d;
+        float radius = 4f * d;
 
         leftCard.set(startX, startY, startX + cardW, startY + cardH);
         rightCard.set(startX + cardW + gap, startY, startX + cardW * 2f + gap, startY + cardH);

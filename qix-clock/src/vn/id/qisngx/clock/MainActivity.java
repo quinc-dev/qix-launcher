@@ -13,6 +13,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowManager;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import java.text.SimpleDateFormat;
@@ -22,13 +23,17 @@ import java.util.Locale;
 public class MainActivity extends Activity {
     private FlipClockView flipClockView;
     private DotMatrixClockView dotClockView;
+    private MandalaClockView mandalaClockView;
     private TextView dateText;
-    private TextView modeToggleBtn;
+    private ImageButton modeToggleBtn;
     private TextView batteryPill;
     private View topHud;
     private View hintText;
+    private View dotMode0;
+    private View dotMode1;
+    private View dotMode2;
 
-    private boolean isDotMode = false;
+    private int clockMode = 0; // 0: FLIP, 1: SQUARE, 2: MANDALA
     private boolean isDimmed = false;
     private GestureDetector gestureDetector;
 
@@ -57,11 +62,15 @@ public class MainActivity extends Activity {
 
         flipClockView = findViewById(R.id.flipClockView);
         dotClockView = findViewById(R.id.dotClockView);
+        mandalaClockView = findViewById(R.id.mandalaClockView);
         dateText = findViewById(R.id.dateText);
         modeToggleBtn = findViewById(R.id.modeToggleBtn);
         batteryPill = findViewById(R.id.batteryPill);
         topHud = findViewById(R.id.topHud);
         hintText = findViewById(R.id.hintText);
+        dotMode0 = findViewById(R.id.dotMode0);
+        dotMode1 = findViewById(R.id.dotMode1);
+        dotMode2 = findViewById(R.id.dotMode2);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             float d = getResources().getDisplayMetrics().density;
             int padH = (int) (24 * d);
@@ -103,10 +112,16 @@ public class MainActivity extends Activity {
     }
 
     private void toggleClockMode() {
-        isDotMode = !isDotMode;
-        flipClockView.setVisibility(isDotMode ? View.GONE : View.VISIBLE);
-        dotClockView.setVisibility(isDotMode ? View.VISIBLE : View.GONE);
-        modeToggleBtn.setText(isDotMode ? "MODE: DOT" : "MODE: FLIP");
+        clockMode = (clockMode + 1) % 3;
+        flipClockView.setVisibility(clockMode == 0 ? View.VISIBLE : View.GONE);
+        dotClockView.setVisibility(clockMode == 1 ? View.VISIBLE : View.GONE);
+        mandalaClockView.setVisibility(clockMode == 2 ? View.VISIBLE : View.GONE);
+        if (clockMode == 0) modeToggleBtn.setImageResource(R.drawable.ic_mode_flip);
+        else if (clockMode == 1) modeToggleBtn.setImageResource(R.drawable.ic_mode_square);
+        else modeToggleBtn.setImageResource(R.drawable.ic_mode_mandala);
+        dotMode0.setBackgroundColor(clockMode == 0 ? 0xFFEF4444 : 0xFF27272A);
+        dotMode1.setBackgroundColor(clockMode == 1 ? 0xFFEF4444 : 0xFF27272A);
+        dotMode2.setBackgroundColor(clockMode == 2 ? 0xFFEF4444 : 0xFF27272A);
     }
 
     private void toggleDim() {

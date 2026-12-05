@@ -3,7 +3,11 @@
     android:id="@+id/clockRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0B0E">
+    android:background="#000000">
+
+    <vn.id.qisngx.clock.RegistrationDotGridView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
 
     <vn.id.qisngx.clock.FlipClockView
         android:id="@+id/flipClockView"
@@ -16,7 +20,13 @@
         android:layout_height="match_parent"
         android:visibility="gone" />
 
-    <!-- Subtle Top Bar (Auto-dims with tap) -->
+    <vn.id.qisngx.clock.MandalaClockView
+        android:id="@+id/mandalaClockView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- Top Sharp Telemetry Bar -->
     <LinearLayout
         android:id="@+id/topHud"
         android:layout_width="match_parent"
@@ -39,25 +49,21 @@
             android:textColor="#8E8E98"
             android:textSize="12sp" />
 
-        <TextView
+        <ImageButton
             android:id="@+id/modeToggleBtn"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:layout_marginEnd="8dp"
             android:background="@drawable/bg_pill"
             android:contentDescription="Switch clock display mode"
-            android:fontFamily="monospace"
-            android:gravity="center"
-            android:paddingLeft="16dp"
-            android:paddingRight="16dp"
-            android:text="MODE: FLIP"
-            android:textColor="#F4F4F5"
-            android:textSize="11sp" />
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_mode_flip" />
 
         <TextView
             android:id="@+id/batteryPill"
             android:layout_width="wrap_content"
-            android:layout_height="48dp"
+            android:layout_height="44dp"
             android:background="@drawable/bg_pill"
             android:fontFamily="monospace"
             android:fontFeatureSettings="tnum"
@@ -69,14 +75,33 @@
             android:textSize="11sp" />
     </LinearLayout>
 
-    <TextView
+    <LinearLayout
         android:id="@+id/hintText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="18dp"
-        android:fontFamily="monospace"
-        android:text="TAP SCREEN TO DIM  ·  SWIPE TO SWITCH"
-        android:textColor="#63636E"
-        android:textSize="10sp" />
+        android:layout_marginBottom="20dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/dotMode0"
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_marginEnd="8dp"
+            android:background="#EF4444" />
+
+        <View
+            android:id="@+id/dotMode1"
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_marginEnd="8dp"
+            android:background="#27272A" />
+
+        <View
+            android:id="@+id/dotMode2"
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:background="#27272A" />
+    </LinearLayout>
 </FrameLayout>

@@ -2,7 +2,12 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0B0E">
+    android:background="#000000">
+
+    <!-- Sparse Registration Dot-Grid Canvas -->
+    <vn.id.qisngx.launcher.RegistrationDotGridView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
 
     <LinearLayout
         android:id="@+id/rootContent"
@@ -14,24 +19,21 @@
         android:paddingRight="12dp"
         android:paddingBottom="16dp">
 
-        <!-- Nothing OS Industrial Header Card -->
+        <!-- Unboxed Hairline Header with Square-Pixel Mandala -->
         <LinearLayout
             android:id="@+id/clockHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginRight="8dp"
-            android:background="@drawable/bg_card_nothing"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingLeft="16dp"
-            android:paddingTop="14dp"
-            android:paddingRight="16dp"
-            android:paddingBottom="14dp">
+            android:paddingTop="6dp"
+            android:paddingBottom="12dp">
 
-            <vn.id.qisngx.launcher.MiniOrbitView
+            <vn.id.qisngx.launcher.PixelMandalaView
                 android:id="@+id/miniOrbit"
-                android:layout_width="50dp"
-                android:layout_height="50dp" />
+                android:layout_width="52dp"
+                android:layout_height="52dp" />
 
             <LinearLayout
                 android:id="@+id/clockTextArea"
@@ -62,40 +64,44 @@
                     android:textSize="12sp" />
             </LinearLayout>
 
-            <TextView
+            <ImageButton
                 android:id="@+id/viewModeBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="32dp"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
                 android:layout_marginEnd="6dp"
                 android:background="@drawable/bg_pill_surface"
-                android:fontFamily="monospace"
-                android:gravity="center"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"
-                android:text="GRID"
-                android:textColor="#A1A1AA"
-                android:textSize="11sp" />
+                android:contentDescription="Switch list or grid view"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_grid_square" />
 
             <TextView
                 android:id="@+id/batteryText"
                 android:layout_width="wrap_content"
                 android:layout_height="32dp"
-                android:background="@drawable/bg_pill_active"
+                android:background="@drawable/bg_pill_surface"
                 android:fontFamily="monospace"
                 android:fontFeatureSettings="tnum"
                 android:gravity="center"
                 android:paddingLeft="10dp"
                 android:paddingRight="10dp"
                 android:text="--%"
-                android:textColor="#FCA5A5"
+                android:textColor="#A1A1AA"
                 android:textSize="11sp" />
         </LinearLayout>
 
-        <!-- Default Launcher Prompt Pill (auto-hides once set as default) -->
+        <!-- 1px Structural Hairline -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginRight="8dp"
+            android:background="#1F1F24" />
+
+        <!-- Default Launcher Prompt -->
         <TextView
             android:id="@+id/defaultPromptBanner"
             android:layout_width="match_parent"
-            android:layout_height="38dp"
+            android:layout_height="36dp"
             android:layout_marginTop="10dp"
             android:layout_marginRight="8dp"
             android:background="@drawable/bg_pill_active"
@@ -105,28 +111,28 @@
             android:textSize="12sp"
             android:visibility="gone" />
 
-        <!-- Group Pills Bar -->
+        <!-- Sharp Group Tabs -->
         <HorizontalScrollView
             android:id="@+id/groupScroll"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
             android:layout_marginRight="8dp"
             android:scrollbars="none">
 
             <LinearLayout
                 android:id="@+id/groupBar"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
+                android:layout_height="38dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal" />
         </HorizontalScrollView>
 
-        <!-- Main Ergonomic List / Compact Grid + Empty State + Wave Scroller -->
+        <!-- Main Unboxed List / Compact Grid + Empty State + Wave Scroller -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="6dp"
             android:layout_weight="1">
 
             <ListView
@@ -135,9 +141,9 @@
                 android:layout_height="match_parent"
                 android:layout_marginRight="34dp"
                 android:clipToPadding="false"
-                android:divider="@android:color/transparent"
-                android:dividerHeight="8dp"
-                android:paddingTop="6dp"
+                android:divider="#18181B"
+                android:dividerHeight="1dp"
+                android:paddingTop="4dp"
                 android:paddingBottom="12dp"
                 android:scrollbars="none" />
 
@@ -152,7 +158,7 @@
                 android:paddingTop="6dp"
                 android:paddingBottom="12dp"
                 android:scrollbars="none"
-                android:verticalSpacing="8dp"
+                android:verticalSpacing="10dp"
                 android:visibility="gone" />
 
             <!-- Empty / No-Results State -->
@@ -160,7 +166,7 @@
                 android:id="@+id/emptyState"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginRight="40dp"
+                android:layout_marginRight="34dp"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:padding="24dp"
@@ -208,17 +214,24 @@
                 android:paddingBottom="8dp" />
         </FrameLayout>
 
-        <!-- Bottom-First Search Pill with Inline Clear -->
+        <!-- Bottom-First Sharp Search Box -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
+            android:layout_height="46dp"
             android:layout_marginTop="8dp"
             android:layout_marginRight="8dp"
             android:background="@drawable/bg_pill_surface"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingLeft="18dp"
+            android:paddingLeft="16dp"
             android:paddingRight="6dp">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="10dp"
+                android:contentDescription="Search"
+                android:src="@drawable/ic_search_square" />
 
             <EditText
                 android:id="@+id/searchInput"
@@ -227,7 +240,7 @@
                 android:layout_weight="1"
                 android:background="@null"
                 android:fontFamily="monospace"
-                android:hint="Search apps"
+                android:hint="Search"
                 android:imeOptions="actionSearch"
                 android:inputType="text"
                 android:maxLines="1"

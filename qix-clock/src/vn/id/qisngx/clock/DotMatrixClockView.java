@@ -90,9 +90,9 @@ public class DotMatrixClockView extends View {
 
         int[] d = {hr / 10, hr % 10, mn / 10, mn % 10};
 
-        // 4 digits (5 cols each = 20) + 3 gaps (2+3+2 = 7) = 27 dot pitch units
+        // Crisp square pixels (0dp radius)
         float pitch = Math.min(w * 0.86f / 26f, h * 0.45f / 7f);
-        float radius = pitch * 0.36f;
+        float half = pitch * 0.36f;
         float totalW = 25f * pitch;
         float totalH = 6f * pitch;
 
@@ -101,23 +101,26 @@ public class DotMatrixClockView extends View {
 
         float[] xOffsets = {0f, 6.2f * pitch, 14.8f * pitch, 21f * pitch};
         for (int idx = 0; idx < 4; idx++) {
-            drawDigit(canvas, d[idx], startX + xOffsets[idx], startY, pitch, radius);
+            drawDigit(canvas, d[idx], startX + xOffsets[idx], startY, pitch, half);
         }
 
-        // Blinking crimson colon at center
+        // Blinking crimson square colon at center
         float colonX = startX + 12.5f * pitch;
         Paint cp = (sec % 2 == 0) ? colonDot : colonDim;
-        canvas.drawCircle(colonX, startY + 2f * pitch, radius * 1.05f, cp);
-        canvas.drawCircle(colonX, startY + 4f * pitch, radius * 1.05f, cp);
+        float ch = half * 1.05f;
+        canvas.drawRect(colonX - ch, startY + 2f * pitch - ch, colonX + ch, startY + 2f * pitch + ch, cp);
+        canvas.drawRect(colonX - ch, startY + 4f * pitch - ch, colonX + ch, startY + 4f * pitch + ch, cp);
     }
 
-    private void drawDigit(Canvas canvas, int digit, float ox, float oy, float pitch, float r) {
+    private void drawDigit(Canvas canvas, int digit, float ox, float oy, float pitch, float half) {
         int[] rows = DIGITS[digit];
         for (int row = 0; row < 7; row++) {
             int bits = rows[row];
             for (int col = 0; col < 5; col++) {
                 boolean on = ((bits >> (4 - col)) & 1) == 1;
-                canvas.drawCircle(ox + col * pitch, oy + row * pitch, r, on ? activeDot : dimDot);
+                float cx = ox + col * pitch;
+                float cy = oy + row * pitch;
+                canvas.drawRect(cx - half, cy - half, cx + half, cy + half, on ? activeDot : dimDot);
             }
         }
     }

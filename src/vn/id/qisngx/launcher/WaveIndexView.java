@@ -200,14 +200,14 @@ public class WaveIndexView extends View {
             canvas.drawText(letters.get(i), x, textY, p);
         }
 
-        // Floating letter indicator bubble clear of thumb and never clipped
+        // Floating square letter indicator box clear of thumb and never clipped
         if (waveStrength > 0.15f && activeIndex >= 0 && activeIndex < count) {
             float br = 15f * d * waveStrength;
             float bx = Math.max(br + 4f * d, baseX - maxWaveOffset - 26f * d);
             float by = Math.max(28f * d, Math.min(h - 28f * d, touchY));
             bubbleRect.set(bx - br, by - br, bx + br, by + br);
-            canvas.drawOval(bubbleRect, bubblePaint);
-            canvas.drawOval(bubbleRect, bubbleStrokePaint);
+            canvas.drawRect(bubbleRect, bubblePaint);
+            canvas.drawRect(bubbleRect, bubbleStrokePaint);
             Paint.FontMetrics bfm = bubbleTextPaint.getFontMetrics();
             canvas.drawText(letters.get(activeIndex), bx, by - (bfm.ascent + bfm.descent) * 0.5f, bubbleTextPaint);
         }
