@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0B0E">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingLeft="20dp"
+        android:paddingTop="40dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="16dp">
+
+        <!-- Nothing OS Industrial Header Card -->
+        <LinearLayout
+            android:id="@+id/clockHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="8dp"
+            android:background="@drawable/bg_card_nothing"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="16dp"
+            android:paddingTop="14dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="14dp">
+
+            <vn.id.qisngx.launcher.MiniOrbitView
+                android:id="@+id/miniOrbit"
+                android:layout_width="50dp"
+                android:layout_height="50dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextClock
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:fontFeatureSettings="tnum"
+                    android:format12Hour="hh:mm"
+                    android:format24Hour="HH:mm"
+                    android:letterSpacing="0.04"
+                    android:textColor="#F4F4F5"
+                    android:textSize="34sp" />
+
+                <TextClock
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif"
+                    android:format12Hour="EEE, dd MMM"
+                    android:format24Hour="EEE, dd MMM"
+                    android:textColor="#8E8E98"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/viewModeBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_pill_surface"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:text="GRID"
+                android:textColor="#A1A1AA"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/batteryText"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_pill_active"
+                android:fontFamily="monospace"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:text="--%"
+                android:textColor="#FCA5A5"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Default Launcher Prompt Pill (auto-hides once set as default) -->
+        <TextView
+            android:id="@+id/defaultPromptBanner"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginRight="8dp"
+            android:background="@drawable/bg_pill_active"
+            android:gravity="center"
+            android:text="Set Qix Launcher as Default Home"
+            android:textColor="#FCA5A5"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <!-- Group Pills Bar -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginRight="8dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/groupBar"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <!-- Main Ergonomic List / Compact Grid + Empty State + Wave Scroller -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:layout_weight="1">
+
+            <ListView
+                android:id="@+id/appList"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginRight="34dp"
+                android:clipToPadding="false"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="8dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="12dp"
+                android:scrollbars="none" />
+
+            <GridView
+                android:id="@+id/appGrid"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginRight="34dp"
+                android:clipToPadding="false"
+                android:horizontalSpacing="8dp"
+                android:numColumns="4"
+                android:paddingTop="6dp"
+                android:paddingBottom="12dp"
+                android:scrollbars="none"
+                android:verticalSpacing="8dp"
+                android:visibility="gone" />
+
+            <!-- Empty / No-Results State -->
+            <LinearLayout
+                android:id="@+id/emptyState"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginRight="40dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="24dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/emptyTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Empty group"
+                    android:textColor="#F4F4F5"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/emptySubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="Long-press any app in All to add it here."
+                    android:textColor="#8E8E98"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/emptyActionBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_pill_active"
+                    android:gravity="center"
+                    android:paddingLeft="18dp"
+                    android:paddingRight="18dp"
+                    android:text="Browse All Apps"
+                    android:textColor="#FCA5A5"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <vn.id.qisngx.launcher.WaveIndexView
+                android:id="@+id/waveIndex"
+                android:layout_width="104dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="end"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp" />
+        </FrameLayout>
+
+        <!-- Bottom-First Search Pill with Inline Clear -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginRight="8dp"
+            android:background="@drawable/bg_pill_surface"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="18dp"
+            android:paddingRight="6dp">
+
+            <EditText
+                android:id="@+id/searchInput"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@null"
+                android:fontFamily="monospace"
+                android:hint="SEARCH //"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:maxLines="1"
+                android:textColor="#F4F4F5"
+                android:textColorHint="#71717A"
+                android:textSize="13sp" />
+
+            <ImageButton
+                android:id="@+id/clearSearchBtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@null"
+                android:contentDescription="Clear search"
+                android:src="@drawable/ic_close"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>
