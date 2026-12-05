@@ -5,7 +5,7 @@
     android:background="@drawable/ripple_card"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="6dp">
+    android:padding="4dp">
 
     <ImageView
         android:id="@+id/appIcon"
@@ -23,5 +23,5 @@
         android:gravity="center"
         android:maxLines="1"
         android:textColor="#E4E4E7"
-        android:textSize="11sp" />
+        android:textSize="10sp" />
 </LinearLayout>

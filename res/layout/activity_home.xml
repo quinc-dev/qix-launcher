@@ -227,7 +227,7 @@
                 android:layout_weight="1"
                 android:background="@null"
                 android:fontFamily="monospace"
-                android:hint="SEARCH //"
+                android:hint="Search apps"
                 android:imeOptions="actionSearch"
                 android:inputType="text"
                 android:maxLines="1"

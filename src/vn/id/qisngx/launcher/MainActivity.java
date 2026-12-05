@@ -108,7 +108,8 @@ public class MainActivity extends Activity {
             if (level >= 0 && scale > 0) {
                 int pct = (level * 100) / scale;
                 batteryText.setText(charging ? pct + "% · CHG" : pct + "%");
-                batteryText.setTextColor(charging ? 0xFF6EE7B7 : 0xFFFCA5A5);
+                batteryText.setTextColor(charging ? 0xFF6EE7B7 : 0xFFA1A1AA);
+                batteryText.setBackgroundResource(charging ? R.drawable.bg_pill_charging : R.drawable.bg_pill_surface);
                 miniOrbit.setBatteryPct(pct);
                 miniOrbit.setCharging(charging);
             }
@@ -589,6 +590,14 @@ public class MainActivity extends Activity {
 
     private void updateList(List<AppItem> list) {
         appAdapter.setVisibleApps(list);
+        Set<String> visibleLetters = new LinkedHashSet<>();
+        for (AppItem item : list) {
+            String lbl = item.label.trim();
+            if (lbl.isEmpty()) continue;
+            char ch = Character.toUpperCase(lbl.charAt(0));
+            visibleLetters.add(Character.isLetter(ch) ? String.valueOf(ch) : "#");
+        }
+        waveIndex.setLetters(new ArrayList<>(visibleLetters));
         if (list.isEmpty()) {
             appList.setVisibility(View.GONE);
             appGrid.setVisibility(View.GONE);
