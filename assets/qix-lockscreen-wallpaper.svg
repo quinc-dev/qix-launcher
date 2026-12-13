@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 2400" width="1080" height="2400" shape-rendering="geometricPrecision">
+  <!-- Layer 1: Defs (Patterns, Multi-Stop Gradients, Luminance Mask) -->
+  <defs>
+    <pattern id="qixlock-dotgrid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <rect x="29" y="29" width="2" height="2" fill="#27272A"/>
+    </pattern>
+    <pattern id="qixlock-microgrid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="12" height="12" fill="none"/>
+      <rect x="0" y="0" width="1" height="1" fill="#27272A" fill-opacity="0.72"/>
+    </pattern>
+    <radialGradient id="qixlock-aura" cx="50%" cy="60%" r="40%">
+      <stop offset="0%" stop-color="#27272A" stop-opacity="0.48"/>
+      <stop offset="48%" stop-color="#18181B" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="qixlock-red-glow" cx="50%" cy="60%" r="16%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#7F1D1D" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="qixlock-hairline-h" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#27272A" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#3F3F46" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#71717A" stop-opacity="0.45"/>
+      <stop offset="78%" stop-color="#3F3F46" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#27272A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="qixlock-hairline-v" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#27272A" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#3F3F46" stop-opacity="0.65"/>
+      <stop offset="75%" stop-color="#3F3F46" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#27272A" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="qixlock-aperture-mask">
+      <rect x="0" y="0" width="1080" height="2400" fill="#FFFFFF"/>
+      <rect x="258" y="1158" width="564" height="564" fill="#000000"/>
+    </mask>
+    <clipPath id="qixlock-stage-clip">
+      <rect x="0" y="0" width="1080" height="2400"/>
+    </clipPath>
+  </defs>
+
+  <!-- Layer 2: Canvas Ground & Volumetric Glow -->
+  <g clip-path="url(#qixlock-stage-clip)">
+    <rect x="0" y="0" width="1080" height="2400" fill="#000000"/>
+    <rect x="0" y="0" width="1080" height="2400" fill="url(#qixlock-dotgrid)"/>
+    <rect x="0" y="0" width="1080" height="2400" fill="url(#qixlock-aura)"/>
+    <rect x="0" y="0" width="1080" height="2400" fill="url(#qixlock-red-glow)"/>
+
+    <!-- Layer 3: Structural Hairlines, Masked Microgrid & Corner Brackets -->
+    <rect x="200" y="1100" width="680" height="680" fill="url(#qixlock-microgrid)" mask="url(#qixlock-aperture-mask)"/>
+    <line x1="60" y1="1440" x2="1020" y2="1440" stroke="url(#qixlock-hairline-h)" stroke-width="1.5"/>
+    <line x1="540" y1="920" x2="540" y2="1980" stroke="url(#qixlock-hairline-v)" stroke-width="1.5"/>
+
+    <path d="M 184 1120 V 1084 H 220" fill="none" stroke="#3F3F46" stroke-width="2"/>
+    <path d="M 896 1120 V 1084 H 860" fill="none" stroke="#3F3F46" stroke-width="2"/>
+    <path d="M 184 1760 V 1796 H 220" fill="none" stroke="#3F3F46" stroke-width="2"/>
+    <path d="M 896 1760 V 1796 H 860" fill="none" stroke="#3F3F46" stroke-width="2"/>
+
+    <rect x="230" y="1130" width="620" height="620" fill="none" stroke="#1F1F24" stroke-width="1"/>
+    <rect x="78" y="1438" width="34" height="4" fill="#EF4444"/>
+    <rect x="968" y="1438" width="34" height="4" fill="#EF4444"/>
+    <rect x="538" y="1834" width="4" height="22" fill="#EF4444"/>
+
+    <!-- Layer 4: 16x16 Symmetrical Pixel Mandala Apparatus -->
+    <g id="qixlock-mandala">
+      <rect x="509" y="1171" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="543" y="1171" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="509" y="1681" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="543" y="1681" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="407" y="1205" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="645" y="1205" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="407" y="1647" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="645" y="1647" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="441" y="1205" width="28" height="28" fill="#71717A" fill-opacity="0.34"/>
+      <rect x="611" y="1205" width="28" height="28" fill="#71717A" fill-opacity="0.34"/>
+      <rect x="441" y="1647" width="28" height="28" fill="#71717A" fill-opacity="0.34"/>
+      <rect x="611" y="1647" width="28" height="28" fill="#71717A" fill-opacity="0.34"/>
+      <rect x="475" y="1205" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="577" y="1205" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="475" y="1647" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="577" y="1647" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="509" y="1205" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="543" y="1205" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="509" y="1647" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="543" y="1647" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="373" y="1239" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="679" y="1239" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="373" y="1613" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="679" y="1613" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="407" y="1239" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="645" y="1239" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="407" y="1613" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="645" y="1613" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="339" y="1273" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="713" y="1273" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="339" y="1579" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="713" y="1579" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="373" y="1273" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="679" y="1273" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="373" y="1579" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="679" y="1579" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="407" y="1273" width="28" height="28" fill="#71717A" fill-opacity="0.34"/>
+      <rect x="645" y="1273" width="28" height="28" fill="#71717A" fill-opacity="0.34"/>
+      <rect x="407" y="1579" width="28" height="28" fill="#71717A" fill-opacity="0.34"/>
+      <rect x="645" y="1579" width="28" height="28" fill="#71717A" fill-opacity="0.34"/>
+      <rect x="305" y="1307" width="28" height="28" fill="#71717A" fill-opacity="0.34"/>
+      <rect x="747" y="1307" width="28" height="28" fill="#71717A" fill-opacity="0.34"/>
+      <rect x="305" y="1545" width="28" height="28" fill="#71717A" fill-opacity="0.34"/>
+      <rect x="747" y="1545" width="28" height="28" fill="#71717A" fill-opacity="0.34"/>
+      <rect x="339" y="1307" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="713" y="1307" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="339" y="1545" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="713" y="1545" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="305" y="1341" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="747" y="1341" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="305" y="1511" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="747" y="1511" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="475" y="1341" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="577" y="1341" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="475" y="1511" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="577" y="1511" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="509" y="1341" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="543" y="1341" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="509" y="1511" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="543" y="1511" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="305" y="1375" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="747" y="1375" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="305" y="1477" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="747" y="1477" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="441" y="1375" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="611" y="1375" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="441" y="1477" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="611" y="1477" width="28" height="28" fill="#D4D4D8" fill-opacity="0.62"/>
+      <rect x="475" y="1375" width="28" height="28" fill="#EF4444" fill-opacity="0.98"/>
+      <rect x="577" y="1375" width="28" height="28" fill="#EF4444" fill-opacity="0.98"/>
+      <rect x="475" y="1477" width="28" height="28" fill="#EF4444" fill-opacity="0.98"/>
+      <rect x="577" y="1477" width="28" height="28" fill="#EF4444" fill-opacity="0.98"/>
+      <rect x="509" y="1375" width="28" height="28" fill="#EF4444" fill-opacity="0.98"/>
+      <rect x="543" y="1375" width="28" height="28" fill="#EF4444" fill-opacity="0.98"/>
+      <rect x="509" y="1477" width="28" height="28" fill="#EF4444" fill-opacity="0.98"/>
+      <rect x="543" y="1477" width="28" height="28" fill="#EF4444" fill-opacity="0.98"/>
+      <rect x="271" y="1409" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="781" y="1409" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="271" y="1443" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="781" y="1443" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="305" y="1409" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="747" y="1409" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="305" y="1443" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="747" y="1443" width="28" height="28" fill="#F4F4F5" fill-opacity="0.95"/>
+      <rect x="441" y="1409" width="28" height="28" fill="#71717A" fill-opacity="0.34"/>
+      <rect x="611" y="1409" width="28" height="28" fill="#71717A" fill-opacity="0.34"/>
+      <rect x="441" y="1443" width="28" height="28" fill="#71717A" fill-opacity="0.34"/>
+      <rect x="611" y="1443" width="28" height="28" fill="#71717A" fill-opacity="0.34"/>
+      <rect x="475" y="1409" width="28" height="28" fill="#EF4444" fill-opacity="0.94"/>
+      <rect x="577" y="1409" width="28" height="28" fill="#EF4444" fill-opacity="0.94"/>
+      <rect x="475" y="1443" width="28" height="28" fill="#EF4444" fill-opacity="0.94"/>
+      <rect x="577" y="1443" width="28" height="28" fill="#EF4444" fill-opacity="0.94"/>
+      <rect x="509" y="1409" width="28" height="28" fill="#EF4444" fill-opacity="0.86"/>
+      <rect x="543" y="1409" width="28" height="28" fill="#EF4444" fill-opacity="0.86"/>
+      <rect x="509" y="1443" width="28" height="28" fill="#EF4444" fill-opacity="0.86"/>
+      <rect x="543" y="1443" width="28" height="28" fill="#EF4444" fill-opacity="0.86"/>
+    </g>
+
+    <!-- Layer 5: Minimal Datum Hairline -->
+    <rect x="90" y="2284" width="900" height="1" fill="#1F1F24"/>
+    <rect x="516" y="2283" width="48" height="3" fill="#EF4444"/>
+  </g>
+</svg>
